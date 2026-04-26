@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 class ProductResponse(BaseModel):
     product_id: str
@@ -7,6 +7,9 @@ class ProductResponse(BaseModel):
     price: float
     stocks: int
     in_stock: bool
+
+    model_config = ConfigDict(from_attributes=True)
+    
 
 class ProductCreate(BaseModel):
     name: str = Field(..., min_length=3)
